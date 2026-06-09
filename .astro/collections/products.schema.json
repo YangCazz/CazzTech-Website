@@ -1,0 +1,59 @@
+{
+  "$ref": "#/definitions/products",
+  "definitions": {
+    "products": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Medical AI",
+            "Platform",
+            "Tools"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "development",
+            "planned"
+          ]
+        },
+        "github": {
+          "type": "string",
+          "format": "uri"
+        },
+        "order": {
+          "type": "number",
+          "default": 10
+        },
+        "techStack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "tagline",
+        "category",
+        "status",
+        "github"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
