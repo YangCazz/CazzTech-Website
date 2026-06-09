@@ -1,15 +1,13 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CazzTech</title>
-  </head>
-  <body class="min-h-screen bg-ct-bg text-ct-text font-sans p-8">
-    <h1 class="text-4xl font-bold">CazzTech</h1>
-    <p class="text-ct-muted mt-4">Building the Future of Surgical Intelligence</p>
-  </body>
-</html>
+<BaseLayout title="Home">
+  <div class="pt-24 px-6 max-w-4xl mx-auto">
+    <h1 class="text-5xl font-extrabold">Building the Future of</h1>
+    <h1 class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-ct-primary to-ct-secondary">Surgical Intelligence</h1>
+    <p class="mt-6 text-lg text-ct-muted max-w-2xl leading-relaxed">
+      From medical image segmentation to real-time surgical recognition — full-stack AI capabilities for the next generation of surgical robots.
+    </p>
+  </div>
+</BaseLayout>
