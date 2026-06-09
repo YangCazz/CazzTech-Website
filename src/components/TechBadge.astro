@@ -1,0 +1,8 @@
+---
+// src/components/TechBadge.astro
+const { name } = Astro.props;
+---
+
+<span class="px-3 py-1.5 text-xs font-mono rounded-full bg-ct-card border border-ct-border text-ct-muted hover:border-ct-primary/40 hover:text-ct-text transition-colors cursor-default">
+  {name}
+</span>
