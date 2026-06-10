@@ -24,3 +24,6 @@ Thumbs.db
 
 # Debug logs
 npm-debug.log*
+
+# Brainstorm companion (visual mockup session files)
+.superpowers/
