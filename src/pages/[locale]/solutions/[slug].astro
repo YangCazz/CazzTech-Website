@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/primitives/Section.astro';
+import Container from '../../../components/primitives/Container.astro';
+import Stat from '../../../components/composites/Stat.astro';
+import Badge from '../../../components/primitives/Badge.astro';
+import { LOCALES, type Locale } from '../../../i18n/locales';
+import { t } from '../../../i18n/ui';
+import { localizedPath } from '../../../i18n/utils';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('solutions');
+  return all.map(entry => {
+    const [locale, slug] = entry.id.split('/');
+    return { params: { locale, slug: slug.replace(/\.mdx?$/, '') }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { locale } = Astro.params as { locale: Locale };
+const { Content } = await entry.render();
+---
+<BaseLayout title={entry.data.title} locale={locale} description={entry.data.tagline}>
+  <Section class="pt-28 pb-12">
+    <Container size="md">
+      <a href={localizedPath(locale, '/solutions')} class="text-sm text-text-tertiary hover:text-text-primary">
+        {t(locale, 'common.backToList')}
+      </a>
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mt-6 mb-4">
+        {locale === 'cn' ? '解决方案' : 'Solution'}
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">{entry.data.title}</h1>
+      <p class="text-lg text-text-secondary mb-8">{entry.data.tagline}</p>
+
+      {entry.data.metrics.length > 0 && (
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
+          {entry.data.metrics.map(m => (
+            <Stat label={m.label} value={m.value} tone="medical" />
+          ))}
+        </div>
+      )}
+
+      <div class="flex flex-wrap gap-2 mb-12">
+        {entry.data.products.map(p => (
+          <a href={localizedPath(locale, `/products/${p}`)}>
+            <Badge variant="category" tone="medical">{p}</Badge>
+          </a>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-16">
+    <Container size="md">
+      <article class="prose prose-invert prose-headings:font-bold prose-headings:text-text-primary prose-p:text-text-secondary prose-p:leading-relaxed prose-strong:text-text-primary prose-code:text-brand-medical prose-code:bg-bg-elevate prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-pre:bg-bg-elevate prose-pre:border prose-pre:border-border-subtle prose-th:bg-bg-elevate prose-th:px-3 prose-th:py-2 prose-th:text-text-primary prose-td:px-3 prose-td:py-2 prose-td:text-text-secondary prose-li:text-text-secondary max-w-none">
+        <Content />
+      </article>
+    </Container>
+  </Section>
+</BaseLayout>

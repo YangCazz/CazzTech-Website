@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/primitives/Section.astro';
+import Container from '../../../components/primitives/Container.astro';
+import Card from '../../../components/primitives/Card.astro';
+import LinkArrow from '../../../components/composites/LinkArrow.astro';
+import { LOCALES, type Locale } from '../../../i18n/locales';
+import { t } from '../../../i18n/ui';
+import { localizedPath } from '../../../i18n/utils';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return LOCALES.map(locale => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+let scenes: any[] = [];
+try {
+  const all = await getCollection('solutions');
+  scenes = all
+    .filter(s => s.id.startsWith(locale + '/'))
+    .sort((a, b) => a.data.order - b.data.order);
+} catch (_) {}
+
+const titleKey = 'nav.solutions' as string;
+---
+<BaseLayout title={t(locale, titleKey)} locale={locale}>
+  <Section class="pt-28 pb-12">
+    <Container>
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-4">
+        {locale === 'cn' ? '— 临床场景驱动 —' : '— CLINICAL SCENARIOS —'}
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">{t(locale, 'nav.solutions')}</h1>
+      <p class="text-lg text-text-secondary max-w-2xl">
+        {locale === 'cn'
+          ? '面向医院、研究机构和合作伙伴 — 按临床场景组织的解决方案。'
+          : 'For hospitals, research institutions, and partners — solutions organized by clinical scenario.'}
+      </p>
+    </Container>
+  </Section>
+
+  <Section class="pb-24">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {scenes.map(scene => {
+          const slug = scene.id.replace(locale + '/', '').replace(/\.mdx?$/, '');
+          return (
+            <Card accent="medical" href={localizedPath(locale, `/solutions/${slug}`)}>
+              <h3 class="text-xl md:text-2xl font-bold mb-3">{scene.data.title}</h3>
+              <p class="text-text-secondary leading-relaxed mb-6">{scene.data.tagline}</p>
+
+              {scene.data.metrics.length > 0 && (
+                <div class="grid grid-cols-3 gap-3 mb-6 pt-4 border-t border-border-subtle">
+                  {scene.data.metrics.slice(0, 3).map(m => (
+                    <div>
+                      <div class="font-mono text-xs uppercase text-text-tertiary mb-1">{m.label}</div>
+                      <div class="font-mono text-base font-bold text-brand-medical">{m.value}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <LinkArrow href={localizedPath(locale, `/solutions/${slug}`)}>{t(locale, 'common.viewMore')}</LinkArrow>
+            </Card>
+          );
+        })}
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>
