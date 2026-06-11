@@ -1,0 +1,25 @@
+---
+interface Props {
+  tone?: 'default' | 'muted' | 'accent';
+  bordered?: boolean;
+  class?: string;
+}
+const { tone = 'default', bordered = false, class: extra = '' } = Astro.props;
+
+const toneClass = {
+  default: '',
+  muted: 'bg-bg-raised/40',
+  accent: 'relative',
+}[tone];
+
+const borderClass = bordered ? 'border-t border-border-subtle' : '';
+---
+
+<section class={`w-full ${toneClass} ${borderClass} ${extra}`}>
+  {tone === 'accent' && (
+    <div class="absolute inset-0 pointer-events-none opacity-30" style="background: radial-gradient(ellipse at center top, rgba(96,165,250,0.15), transparent 60%);" />
+  )}
+  <div class="relative">
+    <slot />
+  </div>
+</section>

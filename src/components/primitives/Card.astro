@@ -1,0 +1,22 @@
+---
+interface Props {
+  accent?: 'medical' | 'platform' | 'tools' | 'neutral';
+  href?: string;
+  class?: string;
+}
+const { accent = 'neutral', href, class: extra = '' } = Astro.props;
+
+const accentGlow: Record<string, string> = {
+  medical:  'rgba(96,165,250,0.25)',
+  platform: 'rgba(167,139,250,0.25)',
+  tools:    'rgba(244,114,182,0.25)',
+  neutral:  'rgba(255,255,255,0.08)',
+};
+
+const baseClass = 'block p-6 rounded-xl bg-bg-raised border border-border-subtle transition-all duration-300 group';
+const hoverStyle = `--hover-glow: ${accentGlow[accent]};`;
+const Tag = href ? 'a' : 'div';
+---
+<Tag href={href} class={`${baseClass} ${extra} hover:border-[var(--hover-glow)] hover:shadow-[0_0_24px_var(--hover-glow)]`} style={hoverStyle}>
+  <slot />
+</Tag>

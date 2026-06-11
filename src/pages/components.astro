@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/primitives/Section.astro';
+import Container from '../components/primitives/Container.astro';
+import Button from '../components/primitives/Button.astro';
+import Badge from '../components/primitives/Badge.astro';
+import Card from '../components/primitives/Card.astro';
+---
+<BaseLayout title="Components Preview" locale="en">
+  <div class="max-w-6xl mx-auto px-6 py-16 space-y-24">
+    <header>
+      <h1 class="text-5xl font-extrabold mb-2">Component Library</h1>
+      <p class="text-text-secondary">Visual preview of all CazzTech UI components (dev only).</p>
+    </header>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Section</h2>
+      <Section tone="default" class="py-8"><div class="px-6">default tone</div></Section>
+      <Section tone="muted" class="py-8 mt-4"><div class="px-6">muted tone</div></Section>
+      <Section tone="accent" class="py-8 mt-4"><div class="px-6">accent tone with radial glow</div></Section>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Container</h2>
+      <Container size="sm"><div class="bg-bg-raised p-4 rounded">sm (max-w-3xl)</div></Container>
+      <Container size="md" class="mt-2"><div class="bg-bg-raised p-4 rounded">md (max-w-4xl)</div></Container>
+      <Container size="lg" class="mt-2"><div class="bg-bg-raised p-4 rounded">lg (max-w-6xl)</div></Container>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Button</h2>
+      <div class="flex gap-4 flex-wrap">
+        <Button variant="primary">Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="primary" size="lg" href="/cn/">Large with href</Button>
+        <Button variant="secondary" size="sm">Small</Button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Badge</h2>
+      <div class="flex gap-2 flex-wrap mb-4">
+        <Badge variant="category" tone="medical">Medical AI</Badge>
+        <Badge variant="category" tone="platform">Platform</Badge>
+        <Badge variant="category" tone="tools">Tools</Badge>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-4">
+        <Badge variant="status" tone="live">Available</Badge>
+        <Badge variant="status" tone="dev">In Development</Badge>
+        <Badge variant="status" tone="planned">Planned</Badge>
+      </div>
+      <div class="flex gap-2 flex-wrap">
+        <Badge variant="tech">PyTorch</Badge>
+        <Badge variant="tech">MONAI</Badge>
+        <Badge variant="tech">FastAPI</Badge>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Card</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card accent="medical">
+          <h3 class="font-semibold mb-2">Medical accent</h3>
+          <p class="text-sm text-text-secondary">Hover for glow effect.</p>
+        </Card>
+        <Card accent="platform" href="#">
+          <h3 class="font-semibold mb-2">Platform accent (link)</h3>
+          <p class="text-sm text-text-secondary">Clickable card.</p>
+        </Card>
+        <Card accent="tools">
+          <h3 class="font-semibold mb-2">Tools accent</h3>
+          <p class="text-sm text-text-secondary">Hover for pink glow.</p>
+        </Card>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

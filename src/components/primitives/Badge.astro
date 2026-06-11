@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: 'category' | 'status' | 'tech' | 'domain';
+  tone?: 'medical' | 'platform' | 'tools' | 'live' | 'dev' | 'planned' | 'neutral';
+  class?: string;
+}
+const { variant = 'category', tone = 'neutral', class: extra = '' } = Astro.props;
+
+const toneStyle: Record<string, string> = {
+  medical:  'background: rgba(96,165,250,0.1); color: #60a5fa; border-color: rgba(96,165,250,0.3);',
+  platform: 'background: rgba(167,139,250,0.1); color: #a78bfa; border-color: rgba(167,139,250,0.3);',
+  tools:    'background: rgba(244,114,182,0.1); color: #f472b6; border-color: rgba(244,114,182,0.3);',
+  live:     'background: rgba(34,197,94,0.1); color: #22c55e; border-color: rgba(34,197,94,0.3);',
+  dev:      'background: rgba(245,158,11,0.1); color: #f59e0b; border-color: rgba(245,158,11,0.3);',
+  planned:  'background: rgba(100,116,139,0.1); color: #94a3b8; border-color: rgba(100,116,139,0.3);',
+  neutral:  'background: rgba(255,255,255,0.04); color: #94a3b8; border-color: rgba(255,255,255,0.08);',
+};
+
+const sizeClass = variant === 'tech'
+  ? 'text-xs font-mono px-3 py-1.5'
+  : 'text-xs font-medium px-2.5 py-1';
+---
+<span class={`inline-flex items-center gap-1 rounded-full border ${sizeClass} ${extra}`} style={toneStyle[tone]}>
+  {variant === 'status' && <span class="w-1.5 h-1.5 rounded-full" style="background: currentColor;" />}
+  <slot />
+</span>

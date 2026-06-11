@@ -1,0 +1,16 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'lg' | 'full';
+  class?: string;
+}
+const { size = 'lg', class: extra = '' } = Astro.props;
+const sizeClass = {
+  sm: 'max-w-3xl',
+  md: 'max-w-4xl',
+  lg: 'max-w-6xl',
+  full: 'max-w-full',
+}[size];
+---
+<div class={`${sizeClass} mx-auto px-6 ${extra}`}>
+  <slot />
+</div>
