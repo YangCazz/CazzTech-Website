@@ -1,13 +1,94 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/home/Hero.astro';
+import StatusBar from '../../components/signature/StatusBar.astro';
+import SolutionTriad from '../../components/signature/SolutionTriad.astro';
+import Section from '../../components/primitives/Section.astro';
+import Container from '../../components/primitives/Container.astro';
+import Card from '../../components/primitives/Card.astro';
+import Badge from '../../components/primitives/Badge.astro';
 import { LOCALES, type Locale } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+import { localizedPath } from '../../i18n/utils';
+import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   return LOCALES.map(locale => ({ params: { locale } }));
 }
 
 const { locale } = Astro.params as { locale: Locale };
+
+let products: any[] = [];
+try {
+  const allProducts = await getCollection('products');
+  products = allProducts
+    .filter(p => p.id.startsWith(locale + '/'))
+    .sort((a, b) => a.data.order - b.data.order);
+} catch (_) {
+  // products not yet migrated — empty grid
+}
+
+const statusToneMap = {
+  available: 'live' as const,
+  development: 'dev' as const,
+  planned: 'planned' as const,
+};
 ---
-<BaseLayout title="Home" locale={locale}>
-  <h1 class="text-4xl p-12">Home stub — {locale}</h1>
+<BaseLayout title={t(locale, 'nav.home')} locale={locale}>
+  <Hero locale={locale} />
+
+  <Container class="-mt-8 mb-24">
+    <StatusBar locale={locale} />
+  </Container>
+
+  <Section bordered class="py-20">
+    <Container>
+      <div class="mb-12 text-center">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-3">{t(locale, 'home.solutions.title')}</h2>
+        <p class="text-text-secondary max-w-xl mx-auto">{t(locale, 'home.solutions.subtitle')}</p>
+      </div>
+      <SolutionTriad locale={locale} />
+    </Container>
+  </Section>
+
+  {products.length > 0 && (
+    <Section bordered class="py-20">
+      <Container>
+        <div class="mb-12 text-center">
+          <h2 class="text-3xl md:text-4xl font-extrabold mb-3">{t(locale, 'home.products.title')}</h2>
+          <p class="text-text-secondary max-w-xl mx-auto">{t(locale, 'home.products.subtitle')}</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {products.map(product => {
+            const slug = product.id.replace(locale + '/', '').replace(/\.mdx?$/, '');
+            return (
+              <Card accent={product.data.domain} href={localizedPath(locale, `/products/${slug}`)}>
+                <div class="flex items-center justify-between mb-3">
+                  <Badge variant="category" tone={product.data.domain}>{t(locale, `category.${product.data.domain}`)}</Badge>
+                  <Badge variant="status" tone={statusToneMap[product.data.status]}>{t(locale, `status.${product.data.status}`)}</Badge>
+                </div>
+                <h3 class="text-lg font-bold mb-2">{product.data.title}</h3>
+                <p class="text-sm text-text-secondary leading-relaxed">{product.data.tagline}</p>
+              </Card>
+            );
+          })}
+        </div>
+      </Container>
+    </Section>
+  )}
+
+  <Section tone="accent" bordered class="py-20">
+    <Container size="md" class="text-center">
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-4">{t(locale, 'home.cta.title')}</h2>
+      <p class="text-text-secondary mb-10 max-w-md mx-auto">{t(locale, 'home.cta.subtitle')}</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href={localizedPath(locale, '/contact')} class="px-6 py-3 rounded-lg font-semibold text-white" style="background: linear-gradient(135deg, #60a5fa, #a78bfa);">
+          {t(locale, 'home.cta.button1')}
+        </a>
+        <a href="https://github.com/YangCazz" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg font-semibold border border-border-strong hover:border-brand-medical transition-colors">
+          {t(locale, 'home.cta.button2')} ↗
+        </a>
+      </div>
+    </Container>
+  </Section>
 </BaseLayout>

@@ -1,0 +1,46 @@
+---
+import WireframeOrbit from '../signature/WireframeOrbit.astro';
+import GridBackground from '../signature/GridBackground.astro';
+import Button from '../primitives/Button.astro';
+import { t } from '../../i18n/ui';
+import { localizedPath } from '../../i18n/utils';
+import type { Locale } from '../../i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+<section class="relative pt-32 pb-20 overflow-hidden">
+  <GridBackground opacity={0.05} />
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(96,165,250,0.08) 0%, transparent 60%);" />
+
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="relative">
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-6">
+        {t(locale, 'hero.eyebrow')}
+      </div>
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight mb-6">
+        <span class="block text-text-primary">{t(locale, 'hero.title1')}</span>
+        <span class="block bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);">
+          {t(locale, 'hero.title2')}
+        </span>
+      </h1>
+      <p class="text-base md:text-lg text-text-secondary leading-relaxed mb-10 max-w-lg">
+        {t(locale, 'hero.subtitle')}
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <Button variant="primary" size="lg" href={localizedPath(locale, '/products')}>
+          {t(locale, 'hero.cta.primary')}
+        </Button>
+        <Button variant="secondary" size="lg" href={localizedPath(locale, '/research')}>
+          {t(locale, 'hero.cta.secondary')}
+        </Button>
+      </div>
+    </div>
+
+    <div class="relative hidden lg:flex items-center justify-center">
+      <WireframeOrbit size={420} />
+    </div>
+  </div>
+</section>
