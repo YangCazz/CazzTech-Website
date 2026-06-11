@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/primitives/Section.astro';
+import Container from '../../components/primitives/Container.astro';
+import Card from '../../components/primitives/Card.astro';
+import LinkArrow from '../../components/composites/LinkArrow.astro';
+import { LOCALES, type Locale } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return LOCALES.map(locale => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+const principles = locale === 'cn' ? [
+  { title: '本地优先', desc: '在你的机器上运行,不在别人的云上。' },
+  { title: '模块化、可组合', desc: '策展 → 内化 → 模块化 → 进化。每个能力都是可复用模块。' },
+  { title: '开源即承诺', desc: '不只是发布代码,而是建立围绕共享基础设施的社区。' },
+  { title: '深度垂直 × 广度横向', desc: '医学影像和手术机器人的深度专业 + 横向可复用的 AI 平台。' },
+] : [
+  { title: 'Local-first', desc: "AI that works on your machine, not someone else's cloud." },
+  { title: 'Modular, Composable', desc: 'Curate → Learn → Modularize → Evolve. Every capability is a reusable module.' },
+  { title: 'Open-source as Commitment', desc: 'Not just publishing code, but building a community around shared infrastructure.' },
+  { title: 'Deep Vertical × Broad Horizontal', desc: 'Deep medical imaging + surgical robotics expertise, powered by a broad reusable AI platform.' },
+];
+
+const loopSteps = locale === 'cn' ? [
+  { label: 'Curate', desc: '从 GitHub 发现 SOTA 项目,clone 到 curated/' },
+  { label: 'Learn', desc: '读源码、跑 demo、写笔记到 knowledge/learning-notes/' },
+  { label: 'Modularize', desc: '抽取核心逻辑,注册到 knowledge/module-registry/' },
+  { label: 'Evolve', desc: '替换模块,保持接口稳定' },
+] : [
+  { label: 'Curate', desc: 'Discover SOTA projects on GitHub, clone to curated/' },
+  { label: 'Learn', desc: 'Read source, run demo, write notes to knowledge/learning-notes/' },
+  { label: 'Modularize', desc: 'Extract core logic, register in knowledge/module-registry/' },
+  { label: 'Evolve', desc: 'Replace modules as better approaches emerge, keep interfaces stable' },
+];
+---
+<BaseLayout title={locale === 'cn' ? '研究' : 'Research'} locale={locale}>
+  <Section class="pt-28 pb-12">
+    <Container size="md">
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-4">
+        {locale === 'cn' ? '— 方法与哲学 —' : '— METHOD & PHILOSOPHY —'}
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+        {locale === 'cn' ? '我们如何工作' : 'How We Work'}
+      </h1>
+      <p class="text-lg text-text-secondary">
+        {locale === 'cn'
+          ? '一套可复用的方法论,把外部前沿转化为内部能力。'
+          : 'A reusable methodology that turns external frontiers into internal capabilities.'}
+      </p>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-20">
+    <Container size="md">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">Meta-Loop</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {loopSteps.map((step, i) => (
+          <Card accent="medical">
+            <div class="flex items-baseline gap-3 mb-2">
+              <span class="font-mono text-xs text-text-tertiary">0{i + 1}</span>
+              <span class="font-bold text-brand-medical">{step.label}</span>
+            </div>
+            <p class="text-sm text-text-secondary">{step.desc}</p>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-20">
+    <Container size="md">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">{locale === 'cn' ? '核心原则' : 'Core Principles'}</h2>
+      <ul class="space-y-6">
+        {principles.map((p, i) => (
+          <li class="border-l-2 border-border-glow pl-6">
+            <div class="font-mono text-xs uppercase tracking-wider text-text-tertiary mb-1">0{i + 1}</div>
+            <div class="font-bold text-text-primary mb-1">{p.title}</div>
+            <p class="text-text-secondary">{p.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-20">
+    <Container size="md">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">{locale === 'cn' ? '博客' : 'Blog'}</h2>
+      <p class="text-text-secondary mb-6">
+        {locale === 'cn'
+          ? '深度文章发布在个人博客,讲技术决策、学习笔记、内化过程。'
+          : 'Long-form articles on the personal blog — technical decisions, learning notes, internalization process.'}
+      </p>
+      <LinkArrow href="https://yangcazz.github.io" external>yangcazz.github.io</LinkArrow>
+    </Container>
+  </Section>
+</BaseLayout>

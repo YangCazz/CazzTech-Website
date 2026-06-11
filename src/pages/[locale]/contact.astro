@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/primitives/Section.astro';
+import Container from '../../components/primitives/Container.astro';
+import Card from '../../components/primitives/Card.astro';
+import { LOCALES, type Locale } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return LOCALES.map(locale => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+const channels = [
+  { icon: '✉', title: 'Email', value: 'yangcazz@qq.com', href: 'mailto:yangcazz@qq.com', accent: 'medical' as const },
+  { icon: '⚡', title: 'GitHub', value: 'YangCazz', href: 'https://github.com/YangCazz', accent: 'platform' as const },
+  { icon: '✎', title: 'Blog', value: 'yangcazz.github.io', href: 'https://yangcazz.github.io', accent: 'tools' as const },
+];
+
+const audiences = locale === 'cn' ? [
+  { label: '医院 / 医疗机构', desc: '临床场景对接、科研合作' },
+  { label: '投资人', desc: '团队、路线图、商业模式' },
+  { label: '技术合作', desc: '联合研发、开源贡献' },
+  { label: '招聘', desc: '加入我们,一起做手术 AI' },
+] : [
+  { label: 'Hospitals / Medical', desc: 'Clinical scenario partnerships, research collaboration' },
+  { label: 'Investors', desc: 'Team, roadmap, business model' },
+  { label: 'Technical Partners', desc: 'Joint R&D, open-source contribution' },
+  { label: 'Careers', desc: 'Join us — build surgical AI together' },
+];
+---
+<BaseLayout title={locale === 'cn' ? '联系' : 'Contact'} locale={locale}>
+  <Section class="pt-28 pb-12">
+    <Container size="md">
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-4">
+        {locale === 'cn' ? "— 让我们对话 —" : "— LET'S TALK —"}
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+        {locale === 'cn' ? '联系我们' : 'Get in Touch'}
+      </h1>
+      <p class="text-lg text-text-secondary max-w-2xl">
+        {locale === 'cn'
+          ? '无论你是医院、研究机构、投资人,还是想加入我们的开发者 — 随时联系。'
+          : "Whether you're a hospital, research institution, investor, or a developer who wants to join — reach out anytime."}
+      </p>
+    </Container>
+  </Section>
+
+  <Section class="pb-16">
+    <Container size="md">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {channels.map(c => (
+          <Card accent={c.accent} href={c.href}>
+            <div class="text-3xl mb-3">{c.icon}</div>
+            <div class="font-bold mb-1">{c.title}</div>
+            <div class="text-sm text-text-secondary">{c.value}</div>
+          </Card>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-16">
+    <Container size="md">
+      <h2 class="text-2xl font-bold mb-8">{locale === 'cn' ? '我服务谁' : 'Who I serve'}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {audiences.map(a => (
+          <div class="p-4 rounded-lg bg-bg-raised border border-border-subtle">
+            <div class="font-semibold mb-1">{a.label}</div>
+            <div class="text-sm text-text-secondary">{a.desc}</div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/primitives/Section.astro';
+import Container from '../../components/primitives/Container.astro';
+import Card from '../../components/primitives/Card.astro';
+import Quote from '../../components/signature/Quote.astro';
+import Timeline from '../../components/composites/Timeline.astro';
+import { LOCALES, type Locale } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return LOCALES.map(locale => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+const timeline = locale === 'cn' ? [
+  { date: '2024 Q1', title: 'CazzSegmentator 开源', description: 'CT 多器官分割的统一编排框架' },
+  { date: '2024 Q3', title: 'CazzPhantom 发布', description: '从 CT 到 3D 打印体模的完整管线' },
+  { date: '2024 Q4', title: 'CazzKB / CazzAi 上线', description: '私有知识库 + 本地语音助手' },
+  { date: '2025 Q1', title: 'CazzAgent 框架', description: 'Pipeline + Graph 多 Agent 编排' },
+  { date: '2025 Q3', title: 'CazzSurgery 进入开发', description: '内窥镜手术实时识别' },
+  { date: '2026 Q2', title: 'cazztech.com 上线', description: '官网与公司化的第一步' },
+] : [
+  { date: '2024 Q1', title: 'CazzSegmentator open-sourced', description: 'Unified orchestration framework for CT segmentation' },
+  { date: '2024 Q3', title: 'CazzPhantom released', description: 'Full pipeline from CT to 3D-printable phantom' },
+  { date: '2024 Q4', title: 'CazzKB / CazzAi launched', description: 'Private knowledge base + local voice assistant' },
+  { date: '2025 Q1', title: 'CazzAgent framework', description: 'Pipeline + Graph multi-agent orchestration' },
+  { date: '2025 Q3', title: 'CazzSurgery in development', description: 'Endoscopic surgery real-time recognition' },
+  { date: '2026 Q2', title: 'cazztech.com launched', description: 'Website + first step toward incorporation' },
+];
+---
+<BaseLayout title={locale === 'cn' ? '关于' : 'About'} locale={locale}>
+  <Section class="pt-28 pb-12">
+    <Container size="md">
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-4">
+        {locale === 'cn' ? '— 关于 CazzTech —' : '— ABOUT CAZZTECH —'}
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-6">
+        {locale === 'cn'
+          ? '为新一代手术机器人构建智能感知系统'
+          : 'Building intelligent perception for the next generation of surgical robots'}
+      </h1>
+      <p class="text-lg text-text-secondary leading-relaxed mb-8">
+        {locale === 'cn'
+          ? '我们相信手术的未来在计算机视觉、深度学习与机器人技术的交叉点。我们的使命是让手术智能可及 — 从术前规划到术中导航,从医学影像分割到实时器械识别。'
+          : 'We believe the future of surgery lies at the intersection of computer vision, deep learning, and robotics. Our mission is to make surgical intelligence accessible — from preoperative planning to intraoperative guidance.'}
+      </p>
+      <Quote source="YangCazz" role={locale === 'cn' ? '创始人' : 'Founder'}>
+        {locale === 'cn'
+          ? '我们的每一个产品在内核上都是开源的。透明度加速医疗技术领域的创新 — 在安全与可靠性至上的领域,这是必要的。'
+          : 'Every product we build is open-source at its core. We believe transparency accelerates innovation in medical technology, where safety and reliability are paramount.'}
+      </Quote>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-20">
+    <Container size="md">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">{locale === 'cn' ? '创始人' : 'Founder'}</h2>
+      <Card accent="medical">
+        <h3 class="text-xl font-bold mb-2">YangCazz · 杨钱俊</h3>
+        <p class="font-mono text-sm text-text-tertiary mb-6">
+          {locale === 'cn' ? '医疗手术机器人算法工程师' : 'Medical Surgical Robotics Algorithm Engineer'}
+        </p>
+        <p class="text-text-secondary leading-relaxed mb-6">
+          {locale === 'cn'
+            ? '研究方向:医学影像分析的图神经网络、手术场景理解、3D 医学数据上的自监督学习、面向手术工作流的视觉-语言模型。'
+            : 'Research: graph neural networks for medical image analysis, surgical scene understanding, self-supervised learning on 3D medical data, vision-language models for surgical workflows.'}
+        </p>
+        <div class="flex flex-wrap gap-4 text-sm">
+          <a href="https://yangcazz.github.io" target="_blank" rel="noopener" class="text-brand-medical hover:underline">Blog ↗</a>
+          <a href="https://github.com/YangCazz" target="_blank" rel="noopener" class="text-brand-medical hover:underline">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/YangCazz" target="_blank" rel="noopener" class="text-brand-medical hover:underline">LinkedIn ↗</a>
+        </div>
+      </Card>
+    </Container>
+  </Section>
+
+  <Section bordered class="py-20">
+    <Container size="md">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">{locale === 'cn' ? '里程碑' : 'Milestones'}</h2>
+      <Timeline entries={timeline} />
+    </Container>
+  </Section>
+</BaseLayout>
