@@ -1,0 +1,87 @@
+/* CazzTech Design Tokens — v2 */
+:root {
+  /* === Backgrounds === */
+  --bg-base:     #050810;
+  --bg-raised:   #0a0e17;
+  --bg-elevate:  #111827;
+  --bg-glass:    rgba(15, 23, 42, 0.6);
+
+  /* === Borders === */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --border-glow:   rgba(96, 165, 250, 0.4);
+
+  /* === Text === */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary:  #64748b;
+
+  /* === Brand (3 domains) === */
+  --brand-medical:  #60a5fa;
+  --brand-platform: #a78bfa;
+  --brand-tools:    #f472b6;
+  --brand-gradient: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #f472b6 100%);
+
+  /* === Status === */
+  --status-live:    #22c55e;
+  --status-dev:     #f59e0b;
+  --status-planned: #64748b;
+
+  /* === Shadows === */
+  --shadow-glow-blue:   0 0 32px rgba(96, 165, 250, 0.18);
+  --shadow-glow-purple: 0 0 32px rgba(167, 139, 250, 0.18);
+  --shadow-card:        0 8px 24px rgba(0, 0, 0, 0.4);
+
+  /* === Radius === */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* === Spacing === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* === Animation === */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+
+  /* === Typography === */
+  --font-sans-latin: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-sans-cn:    'Noto Sans SC', sans-serif;
+  --font-sans:       var(--font-sans-cn), var(--font-sans-latin);
+  --font-mono:       'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs:    12px;
+  --text-sm:    14px;
+  --text-base:  16px;
+  --text-lg:    18px;
+  --text-xl:    24px;
+  --text-2xl:   32px;
+  --text-3xl:   48px;
+  --text-4xl:   64px;
+  --text-5xl:   88px;
+
+  --font-normal:    400;
+  --font-medium:    500;
+  --font-bold:      700;
+  --font-extrabold: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
