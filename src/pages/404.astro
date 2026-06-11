@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GridBackground from '../components/signature/GridBackground.astro';
+---
+<BaseLayout title="404" locale="cn">
+  <section class="relative min-h-[70vh] flex items-center justify-center px-6">
+    <GridBackground opacity={0.05} />
+    <div class="relative text-center max-w-md">
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-4">&mdash; 404 &mdash;</div>
+      <h1 class="text-6xl font-extrabold mb-4 bg-clip-text text-transparent" style="background-image: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);">
+        Lost in space
+      </h1>
+      <p class="text-text-secondary mb-8">页面不存在 / Page not found</p>
+      <a href="/cn/" class="px-6 py-3 rounded-lg font-semibold text-white inline-block" style="background: linear-gradient(135deg, #60a5fa, #a78bfa);">
+        &larr; Home
+      </a>
+    </div>
+  </section>
+</BaseLayout>
