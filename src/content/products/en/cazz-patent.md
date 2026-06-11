@@ -19,32 +19,22 @@ CazzPatent is an AI-driven patent disclosure drafting system built as a Claude C
 
 ## Architecture (7-Stage Workflow)
 
-```
-Stage 1: Requirement Clarification
-  Dialogue with inventor to define the inventive concept, technical field, and key differentiators
+```mermaid
+flowchart LR
+    A["1️⃣ Requirement<br/>Clarification"] --> B["2️⃣ Material<br/>Mining"]
+    B --> C["3️⃣ Patent Point<br/>Extraction"]
+    C --> D["4️⃣ Prior Art<br/>Search"]
+    D --> E["5️⃣ Drafting +<br/>Diagrams"]
+    E --> F["6️⃣ Review +<br/>Iteration"]
+    F -->|"Revise"| E
+    F --> G["7️⃣ Export<br/>MD · DOCX · PDF"]
 
-Stage 2: Material Mining
-  Extract technical details from provided docs, code repos, and research notes
+    C --> C1["🔍 Problem"]
+    C --> C2["💡 Solution"]
+    C --> C3["📈 Effect"]
 
-Stage 3: Patent Point Extraction
-  Three-dimensional analysis: Problem → Solution → Technical Effect
-
-Stage 4: Prior Art Search
-  Keyword retrieval + comparative analysis against existing patents and papers
-
-Stage 5: Drafting + Diagram Generation
-  Four-chapter disclosure structure:
-    Chapter 1: Technical Field & Background
-    Chapter 2: Invention Content (detailed description)
-    Chapter 3: Claims (independent + dependent)
-    Chapter 4: Figures & Brief Description
-  Diagrams: Mermaid → HTML+SVG → Playwright screenshot → PNG at 3× DPI
-
-Stage 6: Review & Iteration
-  AI self-review against patent quality checklist, inventor feedback loop
-
-Stage 7: Document Export
-  Markdown → Word (.docx) with CJK typesetting → PDF with 170+ LaTeX → OMML symbols
+    E --> E1["📝 Four-Chapter Disclosure"]
+    E --> E2["🎨 Mermaid → SVG → PNG<br/>3× DPI Diagrams"]
 ```
 
 ## Key Features

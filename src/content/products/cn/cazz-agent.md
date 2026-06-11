@@ -19,30 +19,22 @@ CazzAgent 是一个可复用的多 Agent 编排框架。它提供两种执行引
 
 ## 技术架构
 
-```
-┌──────────────────────────────────────────────────┐
-│                  CazzAgent Core                    │
-│                                                    │
-│  types.py        Agent、Tool、Stage、AgentState、   │
-│                  LLMConfig                         │
-│                                                    │
-│  registry.py     ToolRegistry：注册（名称、函数、描述）、│
-│                  发现、执行                          │
-│                                                    │
-│  llm.py          LLMProvider（抽象）、                │
-│                  OpenAIProvider、MockProvider        │
-│                                                    │
-│  runner.py       AgentRunner：工具调用循环，           │
-│                  可配置最大迭代次数                   │
-│                                                    │
-│  memory.py       SessionMemory（内存 + 文件持久化）、   │
-│                  ReflectionLedger                   │
-│                                                    │
-│  orchestrator.py ┌─────────────────────────────┐   │
-│                  │ Pipeline：顺序阶段             │   │
-│                  │ Graph：DAG + 条件路由（按状态）  │   │
-│                  └─────────────────────────────┘   │
-└──────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Core["CazzAgent 核心"]
+        A["📐 types.py<br/>Agent · Tool · Stage · State"]
+        B["🔧 registry.py<br/>ToolRegistry: 注册 · 发现 · 执行"]
+        C["🤖 llm.py<br/>OpenAIProvider · MockProvider"]
+        D["🏃 runner.py<br/>AgentRunner: 工具调用循环"]
+        E["🧠 memory.py<br/>SessionMemory · ReflectionLedger"]
+    end
+    F["🚀 orchestrator.py"]
+    F --> G["⛓️ Pipeline<br/>顺序阶段<br/>A → B → C"]
+    F --> H["🕸️ Graph<br/>DAG + 条件路由<br/>基于状态的转换"]
+    Core --> F
+    I["👤 用户代码"] --> Core
+    G --> J["✅ 输出"]
+    H --> J
 ```
 
 ## 核心特性

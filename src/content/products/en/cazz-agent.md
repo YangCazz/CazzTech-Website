@@ -19,31 +19,22 @@ CazzAgent is a reusable multi-agent orchestration framework. It provides two exe
 
 ## Architecture
 
-```
-┌──────────────────────────────────────────────────┐
-│                  CazzAgent Core                    │
-│                                                    │
-│  types.py        Agent, Tool, Stage, AgentState,   │
-│                  LLMConfig                         │
-│                                                    │
-│  registry.py     ToolRegistry: register(name, fn,  │
-│                  description), discover, execute   │
-│                                                    │
-│  llm.py          LLMProvider (abstract),            │
-│                  OpenAIProvider, MockProvider       │
-│                                                    │
-│  runner.py       AgentRunner: tool-calling loop     │
-│                  with configurable max iterations   │
-│                                                    │
-│  memory.py       SessionMemory (in-memory + file-   │
-│                  backed), ReflectionLedger          │
-│                                                    │
-│  orchestrator.py ┌─────────────────────────────┐   │
-│                  │ Pipeline: sequential stages  │   │
-│                  │ Graph: DAG + conditional     │   │
-│                  │        routing by state      │   │
-│                  └─────────────────────────────┘   │
-└──────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph Core["CazzAgent Core"]
+        A["📐 types.py<br/>Agent · Tool · Stage · State"]
+        B["🔧 registry.py<br/>ToolRegistry: Register · Discover · Execute"]
+        C["🤖 llm.py<br/>OpenAIProvider · MockProvider"]
+        D["🏃 runner.py<br/>AgentRunner: Tool-Calling Loop"]
+        E["🧠 memory.py<br/>SessionMemory · ReflectionLedger"]
+    end
+    F["🚀 orchestrator.py"]
+    F --> G["⛓️ Pipeline<br/>Sequential Stages<br/>A → B → C"]
+    F --> H["🕸️ Graph<br/>DAG + Conditional Routing<br/>State-Based Transitions"]
+    Core --> F
+    I["👤 User Code"] --> Core
+    G --> J["✅ Output"]
+    H --> J
 ```
 
 ## Key Features

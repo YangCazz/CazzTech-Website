@@ -19,32 +19,23 @@ CazzAi 是一个本地优先的 AI 语音助手，具备实时流式处理管线
 
 ## 技术架构
 
-```
-麦克风（本地音频设备或 ESP32 I2S 麦克风）
-    ↓
-语音活动检测（Silero VAD，30ms 帧）
-    ↓
-自动语音识别（faster-whisper，本地模型）
-    ↓
-┌──────────── 轮次状态机 ────────────┐
-│  IDLE → WAKING → LISTENING         │
-│  → UNDERSTANDING → THINKING        │
-│  → SPEAKING → IDLE                 │
-│  中断：用户说话即打断当前播放        │
-└────────────────────────────────────┘
-    ↓
-LLM 推理（DeepSeek / OpenAI / Qwen / Claude，token 流式）
-    ↓
-三层记忆：
-  L1：会话上下文（易失，当前对话）
-  L2：持久记忆（文件存储，跨会话事实）
-  L3：知识库（ChromaDB，文档检索）
-    ↓
-混合知识检索（向量 + BM25 + Cross-Encoder 重排）
-    ↓
-文本转语音（edge-tts / ChatTTS，流式音频）
-    ↓
-扬声器输出
+```mermaid
+flowchart TD
+    A["🎤 麦克风<br/>本地设备或 ESP32 I2S"] --> B["🔊 VAD<br/>Silero · 30ms 帧"]
+    B --> C["📝 ASR<br/>faster-whisper · 本地模型"]
+    C --> D{"🔄 轮次状态机"}
+    D -->|"IDLE → WAKING"| E["👂 LISTENING"]
+    E -->|"语音结束"| F["🧠 UNDERSTANDING"]
+    F --> G["💭 THINKING<br/>LLM Token 流式"]
+    G --> H["🗣️ SPEAKING<br/>TTS 音频输出"]
+    H -->|"用户打断"| E
+    G --> I["🧠 三层记忆"]
+    I --> I1["L1: 会话上下文"]
+    I --> I2["L2: 持久记忆"]
+    I --> I3["L3: 知识库"]
+    G --> J["🔍 混合检索<br/>向量 + BM25 + 重排"]
+    J --> I3
+    H --> K["🔊 扬声器输出"]
 ```
 
 ## 核心特性

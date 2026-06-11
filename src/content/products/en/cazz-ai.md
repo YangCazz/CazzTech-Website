@@ -19,31 +19,23 @@ CazzAi is a local-first AI voice assistant featuring a real-time streaming pipel
 
 ## Architecture
 
-```
-Microphone (local audio device or ESP32 I2S mic)
-    ↓
-Voice Activity Detection (Silero VAD, 30ms frames)
-    ↓
-Automatic Speech Recognition (faster-whisper, local model)
-    ↓
-┌──────────── Turn State Machine ────────────┐
-│  IDLE → WAKING → LISTENING → UNDERSTANDING │
-│  → THINKING → SPEAKING → IDLE              │
-│  Barge-in: user speech interrupts playback │
-└────────────────────────────────────────────┘
-    ↓
-LLM inference (DeepSeek / OpenAI / Qwen / Claude, token streaming)
-    ↓
-Three-tier memory:
-  L1: Session context (volatile, current conversation)
-  L2: Persistent memory (file-backed, cross-session facts)
-  L3: Knowledge base (ChromaDB, document retrieval)
-    ↓
-Hybrid knowledge retrieval (vector + BM25 + Cross-Encoder rerank)
-    ↓
-Text-to-Speech (edge-tts / ChatTTS, streaming audio)
-    ↓
-Speaker output
+```mermaid
+flowchart TD
+    A["🎤 Microphone<br/>Local Device or ESP32 I2S"] --> B["🔊 VAD<br/>Silero · 30ms Frames"]
+    B --> C["📝 ASR<br/>faster-whisper · Local Model"]
+    C --> D{"🔄 Turn State Machine"}
+    D -->|"IDLE → WAKING"| E["👂 LISTENING"]
+    E -->|"Speech End"| F["🧠 UNDERSTANDING"]
+    F --> G["💭 THINKING<br/>LLM Token Streaming"]
+    G --> H["🗣️ SPEAKING<br/>TTS Audio Out"]
+    H -->|"User Interrupts"| E
+    G --> I["🧠 Three-Tier Memory"]
+    I --> I1["L1: Session Context"]
+    I --> I2["L2: Persistent Memory"]
+    I --> I3["L3: Knowledge Base"]
+    G --> J["🔍 Hybrid Retrieval<br/>Vector + BM25 + Rerank"]
+    J --> I3
+    H --> K["🔊 Speaker Output"]
 ```
 
 ## Key Features

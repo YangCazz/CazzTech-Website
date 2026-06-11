@@ -19,25 +19,20 @@ CazzSegmentator is a multi-model orchestration framework that unifies three lead
 
 ## Architecture
 
-```
-DICOM / NIfTI input
-    ↓
-Preprocessing (resampling, HU windowing, reorientation)
-    ↓
-Primary organ localization (coarse model → bounding box)
-    ↓
-Smart ROI cropping (reduces secondary-target volume by 5–30×)
-    ↓
-Dependency-graph scheduler (fingerprint cache skips completed models)
-    ↓
-Predictor lifecycle manager (load → infer → release VRAM immediately)
-    ↓
-Structure-specific post-processing:
-  • Organ: largest connected component
-  • Vessel: proximity filtering to parent organ
-  • Tumor: containment within parent organ
-    ↓
-Spatially aligned NIfTI output
+```mermaid
+flowchart TD
+    A["📂 DICOM / NIfTI Input"] --> B["🔧 Preprocessing<br/>Resample · HU Windowing · Reorient"]
+    B --> C["🎯 Primary Organ Localization<br/>Coarse model → Bounding Box"]
+    C --> D["✂️ Smart ROI Cropping<br/>Reduce volume 5–30×"]
+    D --> E["📋 Dependency-Graph Scheduler<br/>Fingerprint cache skips completed"]
+    E --> F["🔄 Predictor Lifecycle<br/>Load → Infer → Release VRAM"]
+    F --> G["🏷️ Structure-Specific Post-Processing"]
+    G --> H1["🫁 Organ<br/>Largest CC"]
+    G --> H2["🩸 Vessel<br/>Proximity Filter"]
+    G --> H3["🫘 Tumor<br/>Containment Check"]
+    H1 --> I["📁 NIfTI Output<br/>Spatially Aligned"]
+    H2 --> I
+    H3 --> I
 ```
 
 ## Key Features
