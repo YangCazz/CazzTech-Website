@@ -1,6 +1,51 @@
 ---
+import { t } from '../../i18n/ui';
+import { localizedPath } from '../../i18n/utils';
 import type { Locale } from '../../i18n/locales';
-interface Props { locale: Locale; }
+
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
 ---
-<footer>FOOTER stub ({locale})</footer>
+<footer class="mt-24 border-t border-border-subtle">
+  <div class="max-w-6xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-5 h-5 rounded-md" style="background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);" />
+          <span class="font-extrabold">CazzTech</span>
+        </div>
+        <p class="text-sm text-text-secondary max-w-xs">
+          {locale === 'cn'
+            ? '为手术机器人构建感知与决策系统。'
+            : 'Building perception and decision-making for surgical robots.'}
+        </p>
+      </div>
+
+      <div>
+        <div class="font-mono text-xs uppercase text-text-tertiary mb-3">{locale === 'cn' ? '导航' : 'Navigate'}</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href={localizedPath(locale, '/solutions')} class="text-text-secondary hover:text-text-primary">{t(locale, 'nav.solutions')}</a></li>
+          <li><a href={localizedPath(locale, '/products')} class="text-text-secondary hover:text-text-primary">{t(locale, 'nav.products')}</a></li>
+          <li><a href={localizedPath(locale, '/research')} class="text-text-secondary hover:text-text-primary">{t(locale, 'nav.research')}</a></li>
+          <li><a href={localizedPath(locale, '/about')} class="text-text-secondary hover:text-text-primary">{t(locale, 'nav.about')}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-mono text-xs uppercase text-text-tertiary mb-3">{locale === 'cn' ? '联系' : 'Connect'}</div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="https://github.com/YangCazz" target="_blank" rel="noopener" class="text-text-secondary hover:text-text-primary">GitHub ↗</a></li>
+          <li><a href="https://yangcazz.github.io" target="_blank" rel="noopener" class="text-text-secondary hover:text-text-primary">Blog ↗</a></li>
+          <li><a href="mailto:yangcazz@qq.com" class="text-text-secondary hover:text-text-primary">yangcazz@qq.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-border-subtle flex flex-col md:flex-row justify-between gap-4 text-sm text-text-tertiary">
+      <div>&copy; {new Date().getFullYear()} CazzTech · YangCazz</div>
+      <div class="font-mono">{locale === 'cn' ? '为手术机器人构建' : 'Built for surgical robotics'}</div>
+    </div>
+  </div>
+</footer>

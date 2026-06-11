@@ -1,6 +1,79 @@
 ---
+import LangSwitcher from '../composites/LangSwitcher.astro';
+import { t } from '../../i18n/ui';
+import { localizedPath } from '../../i18n/utils';
 import type { Locale } from '../../i18n/locales';
-interface Props { locale: Locale; currentPath: string; }
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
 const { locale, currentPath } = Astro.props;
+
+const navItems = [
+  { key: 'nav.home',      path: '/' },
+  { key: 'nav.solutions', path: '/solutions' },
+  { key: 'nav.products',  path: '/products' },
+  { key: 'nav.research',  path: '/research' },
+  { key: 'nav.about',     path: '/about' },
+  { key: 'nav.contact',   path: '/contact' },
+];
 ---
-<nav>NAV stub ({locale} @ {currentPath})</nav>
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-bg-base/70 border-b border-border-subtle">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href={localizedPath(locale, '/')} class="text-lg font-extrabold tracking-tight flex items-center gap-2">
+      <span class="w-6 h-6 rounded-md" style="background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);" />
+      <span class="text-text-primary">CazzTech</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      {navItems.map(item => (
+        <a
+          href={localizedPath(locale, item.path)}
+          class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+        >
+          {t(locale, item.key)}
+        </a>
+      ))}
+      <a
+        href="https://yangcazz.github.io"
+        target="_blank"
+        rel="noopener"
+        class="text-sm font-medium text-text-tertiary hover:text-text-primary transition-colors"
+      >
+        {t(locale, 'nav.blog')} ↗
+      </a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-3 pl-4 border-l border-border-subtle">
+      <LangSwitcher current={locale} path={currentPath} />
+    </div>
+
+    <button class="md:hidden text-text-secondary" aria-label="Menu" id="mobile-menu-toggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border-subtle bg-bg-base">
+    <div class="px-6 py-4 space-y-3">
+      {navItems.map(item => (
+        <a href={localizedPath(locale, item.path)} class="block text-sm text-text-secondary">
+          {t(locale, item.key)}
+        </a>
+      ))}
+      <div class="pt-3 border-t border-border-subtle">
+        <LangSwitcher current={locale} path={currentPath} />
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+</script>
