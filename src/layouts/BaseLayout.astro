@@ -28,10 +28,18 @@ const fullTitle = `${title} | CazzTech`;
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale === 'cn' ? 'zh_CN' : 'en_US'} />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="theme-color" content="#050810" />
+    <meta name="author" content="YangCazz / CazzTech" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).toString()} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(Astro.url.pathname.replace(/^\/en\//, '/cn/'), Astro.site).toString()} />
+    <link rel="alternate" hreflang="en" href={new URL(Astro.url.pathname.replace(/^\/cn\//, '/en/'), Astro.site).toString()} />
   </head>
   <body class="bg-bg-base text-text-primary">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-bg-elevate focus:px-4 focus:py-2 focus:rounded">
+      Skip to content
+    </a>
     <Nav locale={locale} currentPath={Astro.url.pathname} />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer locale={locale} />
