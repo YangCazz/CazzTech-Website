@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  class?: string;
+}
+const { href, external = false, class: extra = '' } = Astro.props;
+const linkProps = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<a href={href} {...linkProps} class={`inline-flex items-center gap-1 text-brand-medical hover:gap-2 transition-all group ${extra}`}>
+  <slot />
+  <span class="transition-transform group-hover:translate-x-0.5">→</span>
+</a>

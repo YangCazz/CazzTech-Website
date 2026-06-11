@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  tone?: 'medical' | 'platform' | 'tools' | 'live' | 'neutral';
+  trend?: string;
+  class?: string;
+}
+const { label, value, tone = 'neutral', trend, class: extra = '' } = Astro.props;
+
+const toneColor: Record<string, string> = {
+  medical:  '#60a5fa',
+  platform: '#a78bfa',
+  tools:    '#f472b6',
+  live:     '#22c55e',
+  neutral:  '#f1f5f9',
+};
+---
+<div class={`p-4 rounded-lg bg-white/[0.03] border border-border-subtle ${extra}`}>
+  <div class="font-mono text-xs uppercase text-text-tertiary tracking-wider mb-1">{label}</div>
+  <div class="font-mono text-2xl font-bold" style={`color: ${toneColor[tone]}`}>{value}</div>
+  {trend && <div class="font-mono text-xs text-text-tertiary mt-1">{trend}</div>}
+</div>

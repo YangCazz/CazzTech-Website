@@ -5,6 +5,11 @@ import Container from '../components/primitives/Container.astro';
 import Button from '../components/primitives/Button.astro';
 import Badge from '../components/primitives/Badge.astro';
 import Card from '../components/primitives/Card.astro';
+import Stat from '../components/composites/Stat.astro';
+import LinkArrow from '../components/composites/LinkArrow.astro';
+import Timeline from '../components/composites/Timeline.astro';
+import CodeBlock from '../components/composites/CodeBlock.astro';
+import LangSwitcher from '../components/composites/LangSwitcher.astro';
 ---
 <BaseLayout title="Components Preview" locale="en">
   <div class="max-w-6xl mx-auto px-6 py-16 space-y-24">
@@ -73,6 +78,50 @@ import Card from '../components/primitives/Card.astro';
           <p class="text-sm text-text-secondary">Hover for pink glow.</p>
         </Card>
       </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Stat</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <Stat label="PROJECTS" value="9" tone="live" />
+        <Stat label="TESTS" value="83" tone="medical" />
+        <Stat label="MODELS" value="12" tone="platform" trend="+3 this month" />
+        <Stat label="UPTIME" value="99.9%" tone="neutral" />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">LinkArrow</h2>
+      <div class="space-y-2">
+        <LinkArrow href="/cn/products">View products</LinkArrow><br/>
+        <LinkArrow href="https://github.com" external>External link</LinkArrow>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Timeline</h2>
+      <Timeline entries={[
+        { date: '2024 Q1', title: 'CazzSegmentator open-sourced', description: 'Multi-model orchestration for CT segmentation.' },
+        { date: '2024 Q3', title: 'CazzPhantom released', description: '3D-printable anatomical models from CT.' },
+        { date: '2025 Q1', title: 'CazzAgent framework', description: 'Pipeline + Graph multi-agent engine.' },
+        { date: '2026 Q2', title: 'CazzTech.com launched' },
+      ]} />
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">CodeBlock</h2>
+      <CodeBlock language="python" filename="cazz_agent/runner.py">
+{`from cazz_agent import AgentRunner, ToolRegistry
+
+registry = ToolRegistry()
+runner = AgentRunner(registry, llm_config=cfg)
+result = runner.run("Find recent papers on liver segmentation")`}
+      </CodeBlock>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">LangSwitcher</h2>
+      <LangSwitcher current="en" path="/en/products" />
     </section>
   </div>
 </BaseLayout>
