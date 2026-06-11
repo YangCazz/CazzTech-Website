@@ -20,19 +20,19 @@ CazzKB is a self-deployable private knowledge base. Upload documents in any form
 ## Architecture
 
 ```mermaid
-flowchart TD
-    A["📄 Document Ingestion<br/>PDF · MD · HTML · DOCX"] --> B["✂️ Semantic Chunking<br/>YAML Extraction · Code Protection · CJK Tokenization"]
-    B --> C["🧮 Embedding<br/>Ollama + bge-m3 · 1024-dim · Local GPU"]
-    C --> D[("🗄️ ChromaDB<br/>Persistent Vector Store")]
-    E["💬 User Query"] --> F["🔍 Hybrid Retrieval"]
+flowchart LR
+    A["Document Ingestion<br/>PDF · MD · HTML · DOCX"] --> B["Semantic Chunking<br/>YAML Extraction · Code Protection"]
+    B --> C["Embedding<br/>Ollama + bge-m3 · 1024-dim · Local GPU"]
+    C --> D[("ChromaDB<br/>Persistent Vector Store")]
+    E["User Query"] --> F["Hybrid Retrieval"]
     D --> F
-    F --> G["📊 Dense Vector<br/>Cosine Similarity"]
-    F --> H["📝 BM25 Sparse<br/>Keyword Match"]
-    G --> I["🔀 RRF Fusion"]
+    F --> G["Dense Vector<br/>Cosine Similarity"]
+    F --> H["BM25 Sparse<br/>Keyword Match"]
+    G --> I["RRF Fusion"]
     H --> I
-    I --> J["🎯 Cross-Encoder Rerank"]
-    J --> K["🤖 LLM Response<br/>DeepSeek · Anthropic · Ollama<br/>SSE Streaming"]
-    K --> L["🖥️ React + TypeScript UI<br/>Chat History · Code Highlighting · Export"]
+    I --> J["Cross-Encoder Rerank"]
+    J --> K["LLM Response<br/>DeepSeek · Anthropic · Ollama<br/>SSE Streaming"]
+    K --> L["React + TypeScript UI<br/>Chat History · Code Highlighting"]
 ```
 
 ## Key Features

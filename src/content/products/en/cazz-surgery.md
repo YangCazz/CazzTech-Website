@@ -20,19 +20,19 @@ WiseSurgery is a Windows desktop application providing real-time intelligent rec
 ## Architecture
 
 ```mermaid
-flowchart TD
-    A["📹 Endoscopic Video Stream<br/>RTSP / Capture Card"] --> B["🖼️ Frame Grabber<br/>Resize · Normalize"]
-    B --> C1["🔴 YOLO<br/>Bleeding"]
-    B --> C2["🔧 YOLO<br/>Instruments"]
-    B --> C3["⚠️ YOLO<br/>Foreign Objects"]
-    B --> C4["💨 MobileNet<br/>Smoke"]
-    C1 --> D["🔗 Detection Fusion<br/>Temporal Smoothing"]
+flowchart LR
+    A["Endoscopic Video Stream<br/>RTSP / Capture Card"] --> B["Frame Grabber<br/>Resize · Normalize"]
+    B --> C1["YOLO<br/>Bleeding Detection"]
+    B --> C2["YOLO<br/>Instrument Detection"]
+    B --> C3["YOLO<br/>Foreign Object Detection"]
+    B --> C4["MobileNet<br/>Smoke Detection"]
+    C1 --> D["Detection Fusion<br/>Temporal Smoothing"]
     C2 --> D
     C3 --> D
     C4 --> D
-    D --> E["🎚️ Threshold Gating<br/>Per-Category Confidence"]
-    E --> F["🖥️ PyQt6 Overlay<br/>Boxes · Labels · Confidence"]
-    F --> G["🚨 Alert Triggers<br/>Audio · Visual · Log"]
+    D --> E["Threshold Gating<br/>Per-Category Confidence"]
+    E --> F["PyQt6 Overlay<br/>Boxes · Labels · Confidence"]
+    F --> G["Alert Triggers<br/>Audio · Visual · Log"]
 ```
 
 ## Key Features

@@ -20,17 +20,17 @@ CazzSegmentator is a multi-model orchestration framework that unifies three lead
 ## Architecture
 
 ```mermaid
-flowchart TD
-    A["📂 DICOM / NIfTI Input"] --> B["🔧 Preprocessing<br/>Resample · HU Windowing · Reorient"]
-    B --> C["🎯 Primary Organ Localization<br/>Coarse model → Bounding Box"]
-    C --> D["✂️ Smart ROI Cropping<br/>Reduce volume 5–30×"]
-    D --> E["📋 Dependency-Graph Scheduler<br/>Fingerprint cache skips completed"]
-    E --> F["🔄 Predictor Lifecycle<br/>Load → Infer → Release VRAM"]
-    F --> G["🏷️ Structure-Specific Post-Processing"]
-    G --> H1["🫁 Organ<br/>Largest CC"]
-    G --> H2["🩸 Vessel<br/>Proximity Filter"]
-    G --> H3["🫘 Tumor<br/>Containment Check"]
-    H1 --> I["📁 NIfTI Output<br/>Spatially Aligned"]
+flowchart LR
+    A["DICOM / NIfTI Input"] --> B["Preprocessing<br/>Resample · HU Windowing · Reorient"]
+    B --> C["Primary Organ Localization<br/>Coarse Model → Bounding Box"]
+    C --> D["Smart ROI Cropping<br/>Reduce Volume 5–30×"]
+    D --> E["Dependency-Graph Scheduler<br/>Fingerprint Cache Skips Completed"]
+    E --> F["Predictor Lifecycle<br/>Load → Infer → Release VRAM"]
+    F --> G["Structure-Specific Post-Processing"]
+    G --> H1["Organ<br/>Largest Connected Component"]
+    G --> H2["Vessel<br/>Proximity Filter"]
+    G --> H3["Tumor<br/>Containment Check"]
+    H1 --> I["NIfTI Output<br/>Spatially Aligned"]
     H2 --> I
     H3 --> I
 ```

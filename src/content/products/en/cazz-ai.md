@@ -20,22 +20,22 @@ CazzAi is a local-first AI voice assistant featuring a real-time streaming pipel
 ## Architecture
 
 ```mermaid
-flowchart TD
-    A["🎤 Microphone<br/>Local Device or ESP32 I2S"] --> B["🔊 VAD<br/>Silero · 30ms Frames"]
-    B --> C["📝 ASR<br/>faster-whisper · Local Model"]
-    C --> D{"🔄 Turn State Machine"}
-    D -->|"IDLE → WAKING"| E["👂 LISTENING"]
-    E -->|"Speech End"| F["🧠 UNDERSTANDING"]
-    F --> G["💭 THINKING<br/>LLM Token Streaming"]
-    G --> H["🗣️ SPEAKING<br/>TTS Audio Out"]
+flowchart LR
+    A["Microphone<br/>Local Device or ESP32 I2S"] --> B["Voice Activity Detection<br/>Silero · 30ms Frames"]
+    B --> C["Speech Recognition<br/>faster-whisper · Local Model"]
+    C --> D{"Turn State Machine"}
+    D -->|"IDLE → WAKING"| E["LISTENING"]
+    E -->|"Speech End"| F["UNDERSTANDING"]
+    F --> G["THINKING<br/>LLM Token Streaming"]
+    G --> H["SPEAKING<br/>TTS Audio Output"]
     H -->|"User Interrupts"| E
-    G --> I["🧠 Three-Tier Memory"]
+    G --> I["Three-Tier Memory"]
     I --> I1["L1: Session Context"]
     I --> I2["L2: Persistent Memory"]
     I --> I3["L3: Knowledge Base"]
-    G --> J["🔍 Hybrid Retrieval<br/>Vector + BM25 + Rerank"]
+    G --> J["Hybrid Retrieval<br/>Vector + BM25 + Rerank"]
     J --> I3
-    H --> K["🔊 Speaker Output"]
+    H --> K["Speaker Output"]
 ```
 
 ## Key Features

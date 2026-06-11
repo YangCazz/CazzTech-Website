@@ -21,20 +21,20 @@ CazzPatent is an AI-driven patent disclosure drafting system built as a Claude C
 
 ```mermaid
 flowchart LR
-    A["1️⃣ Requirement<br/>Clarification"] --> B["2️⃣ Material<br/>Mining"]
-    B --> C["3️⃣ Patent Point<br/>Extraction"]
-    C --> D["4️⃣ Prior Art<br/>Search"]
-    D --> E["5️⃣ Drafting +<br/>Diagrams"]
-    E --> F["6️⃣ Review +<br/>Iteration"]
+    A["1. Requirement<br/>Clarification"] --> B["2. Material<br/>Mining"]
+    B --> C["3. Patent Point<br/>Extraction"]
+    C --> D["4. Prior Art<br/>Search"]
+    D --> E["5. Drafting +<br/>Diagrams"]
+    E --> F["6. Review +<br/>Iteration"]
     F -->|"Revise"| E
-    F --> G["7️⃣ Export<br/>MD · DOCX · PDF"]
+    F --> G["7. Export<br/>MD · DOCX · PDF"]
 
-    C --> C1["🔍 Problem"]
-    C --> C2["💡 Solution"]
-    C --> C3["📈 Effect"]
+    C --> C1["Problem<br/>Dimension"]
+    C --> C2["Solution<br/>Dimension"]
+    C --> C3["Effect<br/>Dimension"]
 
-    E --> E1["📝 Four-Chapter Disclosure"]
-    E --> E2["🎨 Mermaid → SVG → PNG<br/>3× DPI Diagrams"]
+    E --> E1["Four-Chapter Disclosure"]
+    E --> E2["Mermaid → SVG → PNG<br/>3× DPI Diagrams"]
 ```
 
 ## Key Features

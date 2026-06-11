@@ -20,22 +20,22 @@ CazzAi 是一个本地优先的 AI 语音助手，具备实时流式处理管线
 ## 技术架构
 
 ```mermaid
-flowchart TD
-    A["🎤 麦克风<br/>本地设备或 ESP32 I2S"] --> B["🔊 VAD<br/>Silero · 30ms 帧"]
-    B --> C["📝 ASR<br/>faster-whisper · 本地模型"]
-    C --> D{"🔄 轮次状态机"}
-    D -->|"IDLE → WAKING"| E["👂 LISTENING"]
-    E -->|"语音结束"| F["🧠 UNDERSTANDING"]
-    F --> G["💭 THINKING<br/>LLM Token 流式"]
-    G --> H["🗣️ SPEAKING<br/>TTS 音频输出"]
+flowchart LR
+    A["麦克风<br/>本地设备或 ESP32 I2S"] --> B["语音活动检测<br/>Silero · 30ms 帧"]
+    B --> C["语音识别<br/>faster-whisper · 本地模型"]
+    C --> D{"轮次状态机"}
+    D -->|"IDLE → WAKING"| E["LISTENING"]
+    E -->|"语音结束"| F["UNDERSTANDING"]
+    F --> G["THINKING<br/>LLM Token 流式"]
+    G --> H["SPEAKING<br/>TTS 音频输出"]
     H -->|"用户打断"| E
-    G --> I["🧠 三层记忆"]
+    G --> I["三层记忆"]
     I --> I1["L1: 会话上下文"]
     I --> I2["L2: 持久记忆"]
     I --> I3["L3: 知识库"]
-    G --> J["🔍 混合检索<br/>向量 + BM25 + 重排"]
+    G --> J["混合检索<br/>向量 + BM25 + 重排"]
     J --> I3
-    H --> K["🔊 扬声器输出"]
+    H --> K["扬声器输出"]
 ```
 
 ## 核心特性

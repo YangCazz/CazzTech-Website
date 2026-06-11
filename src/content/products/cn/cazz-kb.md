@@ -20,19 +20,19 @@ CazzKB 是一个可自行部署的私有知识库系统。上传任意格式的�
 ## 技术架构
 
 ```mermaid
-flowchart TD
-    A["📄 文档摄入<br/>PDF · MD · HTML · DOCX"] --> B["✂️ 语义分块<br/>YAML 提取 · 代码保护 · CJK Token 感知"]
-    B --> C["🧮 嵌入向量化<br/>Ollama + bge-m3 · 1024 维 · 本地 GPU"]
-    C --> D[("🗄️ ChromaDB<br/>持久化向量库")]
-    E["💬 用户查询"] --> F["🔍 混合检索"]
+flowchart LR
+    A["文档摄入<br/>PDF · MD · HTML · DOCX"] --> B["语义分块<br/>YAML 提取 · 代码保护 · CJK Token 感知"]
+    B --> C["嵌入向量化<br/>Ollama + bge-m3 · 1024 维 · 本地 GPU"]
+    C --> D[("ChromaDB<br/>持久化向量库")]
+    E["用户查询"] --> F["混合检索"]
     D --> F
-    F --> G["📊 稠密向量<br/>余弦相似度"]
-    F --> H["📝 BM25 稀疏<br/>关键词匹配"]
-    G --> I["🔀 RRF 融合"]
+    F --> G["稠密向量<br/>余弦相似度"]
+    F --> H["BM25 稀疏<br/>关键词匹配"]
+    G --> I["RRF 融合"]
     H --> I
-    I --> J["🎯 Cross-Encoder 重排序"]
-    J --> K["🤖 LLM 回复生成<br/>DeepSeek · Anthropic · Ollama<br/>SSE 流式"]
-    K --> L["🖥️ React + TypeScript UI<br/>对话历史 · 代码高亮 · 导出"]
+    I --> J["Cross-Encoder 重排序"]
+    J --> K["LLM 回复生成<br/>DeepSeek · Anthropic · Ollama<br/>SSE 流式"]
+    K --> L["React + TypeScript UI<br/>对话历史 · 代码高亮 · 导出"]
 ```
 
 ## 核心特性
