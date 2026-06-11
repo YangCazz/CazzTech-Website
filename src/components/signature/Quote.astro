@@ -1,0 +1,19 @@
+---
+interface Props {
+  source?: string;
+  role?: string;
+}
+const { source, role } = Astro.props;
+---
+<blockquote class="relative pl-6 py-4">
+  <div class="absolute left-0 top-0 bottom-0 w-[3px] rounded-full" style="background: linear-gradient(180deg, #60a5fa, #a78bfa, #f472b6);" />
+  <div class="text-lg text-text-primary leading-relaxed italic">
+    <slot />
+  </div>
+  {(source || role) && (
+    <footer class="mt-3 text-sm">
+      {source && <span class="text-text-secondary">— {source}</span>}
+      {role && <span class="text-text-tertiary ml-2">{role}</span>}
+    </footer>
+  )}
+</blockquote>

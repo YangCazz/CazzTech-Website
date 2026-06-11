@@ -1,0 +1,93 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 360, class: extra = '' } = Astro.props;
+---
+<div class={`relative ${extra}`} style={`width: ${size}px; height: ${size}px;`} aria-hidden="true">
+  <div class="orbit absolute inset-0">
+    <svg viewBox="-100 -100 200 200" class="w-full h-full overflow-visible">
+      <defs>
+        <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(96,165,250,0.18)" />
+          <stop offset="60%" stop-color="rgba(167,139,250,0.08)" />
+          <stop offset="100%" stop-color="transparent" />
+        </radialGradient>
+        <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.6" />
+          <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.5" />
+          <stop offset="100%" stop-color="#f472b6" stop-opacity="0.4" />
+        </linearGradient>
+      </defs>
+
+      <!-- glow -->
+      <circle cx="0" cy="0" r="95" fill="url(#orbitGlow)" />
+
+      <!-- equator -->
+      <ellipse cx="0" cy="0" rx="80" ry="80" fill="none" stroke="url(#orbitStroke)" stroke-width="0.6" opacity="0.9" />
+
+      <!-- longitude lines -->
+      <g stroke="url(#orbitStroke)" stroke-width="0.4" fill="none" opacity="0.6">
+        <ellipse cx="0" cy="0" rx="20" ry="80" />
+        <ellipse cx="0" cy="0" rx="40" ry="80" />
+        <ellipse cx="0" cy="0" rx="60" ry="80" />
+        <ellipse cx="0" cy="0" rx="80" ry="80" transform="rotate(90)" />
+        <ellipse cx="0" cy="0" rx="20" ry="80" transform="rotate(90)" />
+        <ellipse cx="0" cy="0" rx="40" ry="80" transform="rotate(90)" />
+        <ellipse cx="0" cy="0" rx="60" ry="80" transform="rotate(90)" />
+      </g>
+
+      <!-- latitude rings -->
+      <g stroke="url(#orbitStroke)" stroke-width="0.3" fill="none" opacity="0.4">
+        <ellipse cx="0" cy="-40" rx="68" ry="6" />
+        <ellipse cx="0" cy="-20" rx="78" ry="8" />
+        <ellipse cx="0" cy="0" rx="80" ry="10" />
+        <ellipse cx="0" cy="20" rx="78" ry="8" />
+        <ellipse cx="0" cy="40" rx="68" ry="6" />
+      </g>
+
+      <!-- data points -->
+      <g class="orbit-points">
+        <circle cx="40" cy="-30" r="2.5" fill="#60a5fa" class="pulse-1" />
+        <circle cx="-50" cy="20" r="2" fill="#a78bfa" class="pulse-2" />
+        <circle cx="30" cy="50" r="2.2" fill="#f472b6" class="pulse-3" />
+        <circle cx="-25" cy="-55" r="1.8" fill="#22c55e" class="pulse-4" />
+        <circle cx="65" cy="15" r="1.5" fill="#60a5fa" class="pulse-5" />
+        <circle cx="-65" cy="-15" r="1.5" fill="#a78bfa" class="pulse-6" />
+      </g>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .orbit {
+    animation: orbit-spin 32s linear infinite;
+    transform-style: preserve-3d;
+  }
+  @keyframes orbit-spin {
+    from { transform: rotateZ(0deg); }
+    to   { transform: rotateZ(360deg); }
+  }
+
+  .pulse-1, .pulse-2, .pulse-3, .pulse-4, .pulse-5, .pulse-6 {
+    filter: drop-shadow(0 0 6px currentColor);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .pulse-1 { animation-delay: 0s;   }
+  .pulse-2 { animation-delay: 0.5s; }
+  .pulse-3 { animation-delay: 1.0s; }
+  .pulse-4 { animation-delay: 1.5s; }
+  .pulse-5 { animation-delay: 2.0s; }
+  .pulse-6 { animation-delay: 2.5s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; r: 1.5; }
+    50%      { opacity: 1;   r: 3;   }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit { animation: none; }
+    .pulse-1, .pulse-2, .pulse-3, .pulse-4, .pulse-5, .pulse-6 { animation: none; }
+  }
+</style>

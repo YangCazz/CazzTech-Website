@@ -1,0 +1,16 @@
+---
+interface Props {
+  size?: number;
+  opacity?: number;
+  fade?: boolean;
+  class?: string;
+}
+const { size = 40, opacity = 0.04, fade = true, class: extra = '' } = Astro.props;
+const maskStyle = fade
+  ? 'mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);'
+  : '';
+---
+<div
+  class={`absolute inset-0 pointer-events-none ${extra}`}
+  style={`background-image: linear-gradient(rgba(255,255,255,${opacity}) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,${opacity}) 1px, transparent 1px); background-size: ${size}px ${size}px; ${maskStyle}`}
+/>

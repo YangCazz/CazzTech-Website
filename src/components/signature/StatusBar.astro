@@ -1,0 +1,29 @@
+---
+import Stat from '../composites/Stat.astro';
+import { t } from '../../i18n/ui';
+import type { Locale } from '../../i18n/locales';
+
+interface Props {
+  locale: Locale;
+  projects?: number;
+  tests?: number;
+  models?: number;
+  uptime?: string;
+}
+const {
+  locale,
+  projects = 9,
+  tests = 83,
+  models = 12,
+  uptime = '99.9%',
+} = Astro.props;
+---
+<div class="relative">
+  <div class="absolute -inset-y-2 inset-x-0 bg-gradient-to-r from-transparent via-brand-medical/10 to-transparent blur-xl" />
+  <div class="relative grid grid-cols-2 md:grid-cols-4 gap-3 p-4 rounded-xl bg-bg-glass border border-border-subtle backdrop-blur-md">
+    <Stat label={t(locale, 'status.projects')} value={String(projects)} tone="live" />
+    <Stat label={t(locale, 'status.tests')} value={String(tests)} tone="medical" />
+    <Stat label={t(locale, 'status.models')} value={String(models)} tone="platform" />
+    <Stat label={t(locale, 'status.uptime')} value={uptime} tone="neutral" />
+  </div>
+</div>

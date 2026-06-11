@@ -1,0 +1,58 @@
+---
+import Card from '../primitives/Card.astro';
+import LinkArrow from '../composites/LinkArrow.astro';
+import { t } from '../../i18n/ui';
+import { localizedPath } from '../../i18n/utils';
+import type { Locale } from '../../i18n/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const triad = [
+  {
+    domain: 'medical' as const,
+    title: locale === 'cn' ? '医疗 AI 矩阵' : 'Medical AI Stack',
+    desc: locale === 'cn'
+      ? 'CT 多器官分割、内窥镜手术识别、3D 体膜重建。从影像到决策的全链路。'
+      : 'CT segmentation, endoscopic recognition, 3D phantom — full chain from imaging to decision.',
+    items: ['CazzSegmentator', 'CazzSurgery', 'CazzPhantom'],
+  },
+  {
+    domain: 'platform' as const,
+    title: locale === 'cn' ? '平台基础设施' : 'Platform Infrastructure',
+    desc: locale === 'cn'
+      ? 'AI 语音助手、私有知识库、多 Agent 编排框架。可复用的 AI 底座。'
+      : 'Voice assistant, private KB, multi-agent orchestration — reusable AI foundations.',
+    items: ['CazzAi', 'CazzKB', 'CazzAgent'],
+  },
+  {
+    domain: 'tools' as const,
+    title: locale === 'cn' ? '开发者工具' : 'Developer Tools',
+    desc: locale === 'cn'
+      ? 'AI 专利交底书 Agent、代码到专利转换器。提效放大器。'
+      : 'Patent disclosure Agent, code-to-patent converter — productivity multipliers.',
+    items: ['CazzPatent', 'CodePatentSkill'],
+  },
+];
+---
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  {triad.map(group => (
+    <Card accent={group.domain}>
+      <div class="font-mono text-xs uppercase tracking-wider mb-3" style={`color: var(--brand-${group.domain})`}>
+        {t(locale, `category.${group.domain}`)}
+      </div>
+      <h3 class="text-xl font-bold mb-3">{group.title}</h3>
+      <p class="text-sm text-text-secondary mb-4">{group.desc}</p>
+      <div class="flex flex-wrap gap-2 mb-4">
+        {group.items.map(item => (
+          <span class="font-mono text-xs text-text-tertiary">{item}</span>
+        ))}
+      </div>
+      <LinkArrow href={localizedPath(locale, '/solutions')}>
+        {locale === 'cn' ? '查看方案' : 'See solutions'}
+      </LinkArrow>
+    </Card>
+  ))}
+</div>

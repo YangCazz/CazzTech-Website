@@ -10,6 +10,11 @@ import LinkArrow from '../components/composites/LinkArrow.astro';
 import Timeline from '../components/composites/Timeline.astro';
 import CodeBlock from '../components/composites/CodeBlock.astro';
 import LangSwitcher from '../components/composites/LangSwitcher.astro';
+import GridBackground from '../components/signature/GridBackground.astro';
+import StatusBar from '../components/signature/StatusBar.astro';
+import WireframeOrbit from '../components/signature/WireframeOrbit.astro';
+import SolutionTriad from '../components/signature/SolutionTriad.astro';
+import Quote from '../components/signature/Quote.astro';
 ---
 <BaseLayout title="Components Preview" locale="en">
   <div class="max-w-6xl mx-auto px-6 py-16 space-y-24">
@@ -122,6 +127,40 @@ result = runner.run("Find recent papers on liver segmentation")`}
     <section>
       <h2 class="text-2xl font-bold mb-4">LangSwitcher</h2>
       <LangSwitcher current="en" path="/en/products" />
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">GridBackground</h2>
+      <div class="relative h-48 rounded-lg overflow-hidden border border-border-subtle">
+        <GridBackground />
+        <div class="relative flex items-center justify-center h-full">
+          <span class="text-text-secondary">Content over grid</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">StatusBar</h2>
+      <StatusBar locale="en" />
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">WireframeOrbit (Hero signature)</h2>
+      <div class="flex justify-center p-12 bg-bg-raised rounded-lg">
+        <WireframeOrbit size={320} />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">SolutionTriad</h2>
+      <SolutionTriad locale="en" />
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4">Quote</h2>
+      <Quote source="YangCazz" role="Founder, CazzTech">
+        Every product we build is open-source at its core — transparency accelerates innovation in medical technology.
+      </Quote>
     </section>
   </div>
 </BaseLayout>
