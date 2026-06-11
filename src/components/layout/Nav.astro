@@ -1,0 +1,6 @@
+---
+import type { Locale } from '../../i18n/locales';
+interface Props { locale: Locale; currentPath: string; }
+const { locale, currentPath } = Astro.props;
+---
+<nav>NAV stub ({locale} @ {currentPath})</nav>
