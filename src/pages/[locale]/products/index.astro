@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/primitives/Section.astro';
+import Container from '../../../components/primitives/Container.astro';
+import Card from '../../../components/primitives/Card.astro';
+import Badge from '../../../components/primitives/Badge.astro';
+import { LOCALES, type Locale } from '../../../i18n/locales';
+import { t } from '../../../i18n/ui';
+import { localizedPath } from '../../../i18n/utils';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return LOCALES.map(locale => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+
+const all = await getCollection('products');
+const products = all
+  .filter(p => p.id.startsWith(locale + '/'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const statusToneMap = {
+  available: 'live' as const,
+  development: 'dev' as const,
+  planned: 'planned' as const,
+};
+
+const domains: Array<'medical' | 'platform' | 'tools'> = ['medical', 'platform', 'tools'];
+---
+<BaseLayout title={t(locale, 'nav.products')} locale={locale}>
+  <Section class="pt-28 pb-12">
+    <Container>
+      <div class="font-mono text-xs uppercase tracking-[0.2em] text-text-tertiary mb-4">
+        {locale === 'cn' ? '— 开源项目 —' : '— OPEN SOURCE PROJECTS —'}
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">{t(locale, 'nav.products')}</h1>
+      <p class="text-lg text-text-secondary max-w-2xl">
+        {locale === 'cn'
+          ? '9 个开源项目,横跨医疗 AI、平台基础设施和开发者工具。'
+          : '9 open-source projects spanning medical AI, platform infrastructure, and developer tools.'}
+      </p>
+    </Container>
+  </Section>
+
+  <Section class="pb-24">
+    <Container>
+      {domains.map(domain => {
+        const group = products.filter(p => p.data.domain === domain);
+        if (group.length === 0) return null;
+        return (
+          <div class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-1.5 h-6 rounded-full" style={`background: var(--brand-${domain})`} />
+              <h2 class="text-2xl font-bold">{t(locale, `category.${domain}`)}</h2>
+              <span class="font-mono text-sm text-text-tertiary">({group.length})</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {group.map(product => {
+                const slug = product.id.replace(locale + '/', '').replace(/\.mdx?$/, '');
+                return (
+                  <Card accent={product.data.domain} href={localizedPath(locale, `/products/${slug}`)}>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="font-mono text-xs text-text-tertiary">#{product.data.order}</span>
+                      <Badge variant="status" tone={statusToneMap[product.data.status]}>
+                        {t(locale, `status.${product.data.status}`)}
+                      </Badge>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">{product.data.title}</h3>
+                    <p class="text-sm text-text-secondary leading-relaxed mb-4">{product.data.tagline}</p>
+                    <div class="flex flex-wrap gap-1.5">
+                      {product.data.techStack.slice(0, 4).map(tech => (
+                        <span class="font-mono text-xs text-text-tertiary">{tech}</span>
+                      ))}
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </Container>
+  </Section>
+</BaseLayout>
